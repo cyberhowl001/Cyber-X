@@ -387,7 +387,6 @@ function Gate() {
 export default function App() {
   useEffect(() => {
     const base = import.meta.env.BASE_URL || "/";
-    const l = document.createElement("link"); l.rel = "manifest"; l.href = `${base}manifest.webmanifest`; document.head.append(l);
     if ("serviceWorker" in navigator) navigator.serviceWorker.register(`${base}sw.js`).catch(() => {});
   }, []);
   return <BrowserRouter><Provider><Gate /></Provider></BrowserRouter>;
